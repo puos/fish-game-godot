@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.sln text eol=crlf
+*.glb binary
+*.png binary

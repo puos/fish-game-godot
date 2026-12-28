@@ -11,10 +11,15 @@ void Check(string name, bool passed)
 
 const float step = 1f / 60f;
 
-RaftPose level = RaftMotion.PoseAt(new SlopedSea(0f));
-Check("잔잔한 바다에서 뗏목은 수평", level == new RaftPose(0f, 0f, 0f));
-RaftPose tilted = RaftMotion.PoseAt(new SlopedSea(0.1f));
-Check("오른쪽이 높으면 뗏목이 그만큼 기운다", MathF.Abs(tilted.Roll - MathF.Atan(0.1f)) < 1e-5f && tilted.Pitch == 0f);
+var ripples = new RippleField();
+ripples.Add(new Vector2(1f, 2f), 1f);
+ripples.Update(RippleField.Lifetime * 0.5f);
+bool alive = ripples.Ripples[0] == new Vector4(1f, 2f, RippleField.Lifetime * 0.5f, 1f);
+ripples.Update(RippleField.Lifetime * 0.5f);
+Check("물결은 수명이 다하면 사라진다", alive && ripples.Ripples[0] == Vector4.Zero);
+ripples = new RippleField();
+for (int i = 0; i <= RippleField.Capacity; i++) ripples.Add(new Vector2(i, 0f), 1f);
+Check("물결이 가득 차면 가장 오래된 것부터 바뀐다", ripples.Ripples[0].X == RippleField.Capacity && ripples.Ripples[1].X == 1f);
 
 const int mapSize = 64;
 const float tile = 32f;

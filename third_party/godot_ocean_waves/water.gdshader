@@ -6,6 +6,8 @@ render_mode world_vertex_coords, depth_draw_always;
  */
 
 #define MAX_CASCADES 8    // I am unsure how to generalize this.
+#define MAX_RIPPLES 24
+#define RIPPLE_LIFETIME 3.5
 #define REFLECTANCE  0.02 // Reflectance from air to water (eta=1.33).
 
 uniform vec4 water_color : source_color = vec4(0.1, 0.15, 0.18, 1.0);
@@ -14,10 +16,15 @@ uniform vec3 depth_color_consumption = vec3(7.5, 22.0, 38.0);
 
 
 uniform float roughness : hint_range(0.0, 1.0) = 0.4;
+uniform float refraction_strength : hint_range(0.0, 1.0) = 0.25;
+uniform float reflection_strength : hint_range(0.0, 1.0) = 0.0;
+uniform float reflection_distortion : hint_range(0.0, 0.5) = 0.08;
+uniform sampler2D reflection_texture : hint_default_black, filter_linear, repeat_disable;
 uniform float normal_strength : hint_range(0.0, 1.0) = 1.0; // Global normal strength
+uniform vec4 ripples[MAX_RIPPLES]; // (x, z, age, strength)
 uniform sampler2D foam_noise_tex : repeat_enable, filter_linear_mipmap;
 
-uniform sampler2D depth_texture : hint_depth_texture, filter_linear_mipmap;
+uniform sampler2D depth_texture : hint_depth_texture, filter_nearest;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
 
 group_uniforms cascade_data;
@@ -28,6 +35,7 @@ uniform sampler2DArray normals : repeat_enable, filter_linear; // Each layer rep
 
 
 varying float wave_height;
+varying vec2 surface_xz;
 varying float foam_factor;
 varying float fresnel;
 
@@ -53,6 +61,7 @@ void vertex() {
 	{
 		wave_height = 0.0;
 	}
+	surface_xz = VERTEX.xz;
 }
 
 /** Filter weights for a cubic B-spline. */
@@ -86,6 +95,40 @@ vec4 texture_bicubic(in sampler2DArray sampler, in vec3 uvw) {
 		mix(texture(sampler, vec3(h.yz, uvw.z)), texture(sampler, vec3(h.xz, uvw.z)), w.x), w.y);
 }
 
+/** Expanding rings left by the bobber. xy: slope, z: foam. */
+vec3 ripple_gradient(vec2 position) {
+	vec3 total = vec3(0.0);
+	for (int i = 0; i < MAX_RIPPLES; ++i) {
+		vec4 ripple = ripples[i];
+		if (ripple.w <= 0.0) continue;
+		vec2 away = position - ripple.xy;
+		float dist = max(length(away), 1e-3);
+		float front = ripple.z * 0.8;
+		float offset = dist - front;
+		float width = 0.18 + 0.12 * ripple.z;
+		if (abs(offset) > width * 3.0) continue;
+		float fade = 1.0 - ripple.z / RIPPLE_LIFETIME;
+		float envelope = ripple.w * fade * fade * exp(-offset * offset / (width * width)) / (1.0 + front);
+		total.xy += away / dist * envelope * cos(offset * 14.0) * smoothstep(0.0, 0.1, dist);
+		total.z += envelope * 0.2;
+	}
+	return total;
+}
+
+vec3 view_position(vec2 uv, mat4 inv_projection) {
+	vec4 position = inv_projection * vec4(uv * 2.0 - 1.0, texture(depth_texture, uv).r, 1.0);
+	return position.xyz / position.w;
+}
+
+/** True when the pixel or its neighbours show something nearer than the water. */
+bool is_in_front(vec2 uv, vec2 pixel, float water_z, mat4 inv_projection) {
+	for (int i = 0; i < 4; ++i) {
+		vec2 corner = vec2(float(i & 1), float(i >> 1)) * 2.0 - 1.0;
+		if (view_position(uv + corner * pixel, inv_projection).z >= water_z) return true;
+	}
+	return false;
+}
+
 void fragment() {
 	float map_size = float(textureSize(normals, 0).x);
 	float dist = length(VERTEX.xz);
@@ -101,27 +144,36 @@ void fragment() {
 		gradient += mix(texture_bicubic(normals, coords), texture(normals, coords), min(1.0, ppm*0.1)).xyw * vec3(scales.ww, 1.0);
 		foam_alpha += texture(foam_noise_tex, UV * scales.xy * 1.0).r;
 	}
+	gradient += ripple_gradient(surface_xz);
 	foam_factor = smoothstep(0.0, 1.0, gradient.z*0.75) * exp(-dist*0.0075);
 
 	// ===================== shine through ===================================#
 	// Proximity Fade
-	float depth_tex = texture(depth_texture, SCREEN_UV).r;
 	//float depth_tex_blur = textureLod(depth_texture, SCREEN_UV, 16.0).r;
 	//if (depth_tex > 0.0001 && abs(depth_tex - depth_tex_blur) < 0.000001)
 		//{ALPHA *= 0.99;}
-	vec4 world_pos = INV_PROJECTION_MATRIX * vec4(SCREEN_UV * 2.0 - 1.0, depth_tex, 1.0);
-	world_pos.xyz /= world_pos.w;
+	vec3 world_pos = view_position(SCREEN_UV, INV_PROJECTION_MATRIX);
 	float smooth_alpha = 1.0 - smoothstep(world_pos.z + 0.66, world_pos.z, VERTEX.z);
 	ALPHA *= clamp(smooth_alpha, 0.00, 1.0);
 	if (ALPHA < 0.9){
 		foam_factor = clamp(foam_factor + 0.5 - ALPHA, 0.0, 1.0);
 	}
 	
+	// Refraction: bend the lookup by the wave slope, but never onto something in front of the water.
+	vec2 slope = (VIEW_MATRIX * vec4(gradient.x, 0.0, gradient.y, 0.0)).xy;
+	float bend = clamp(VERTEX.z - world_pos.z, 0.0, 1.0) / max(-VERTEX.z, 1.0);
+	vec2 refracted_uv = clamp(SCREEN_UV + slope * refraction_strength * bend, 0.001, 0.999);
+	if (is_in_front(refracted_uv, 1.0 / VIEWPORT_SIZE, VERTEX.z, INV_PROJECTION_MATRIX)) {
+		refracted_uv = SCREEN_UV;
+	} else {
+		world_pos = view_position(refracted_uv, INV_PROJECTION_MATRIX);
+	}
+
 	// Depth color tinting of submerged objects
 	float depth_visibility_range = clamp(max(depth_color_consumption.r, max(depth_color_consumption.g,depth_color_consumption.b)),0.0,200.0);
 	float factor_translucency =  1.0 - smoothstep(world_pos.z + depth_visibility_range, world_pos.z, VERTEX.z);
 	factor_translucency = clamp(factor_translucency,0.35,1.0);
-	vec3 screen_albedo = texture(screen_texture, SCREEN_UV, 0.0).rgb;
+	vec3 screen_albedo = texture(screen_texture, refracted_uv, 0.0).rgb;
 	vec3 depth_water_color = mix(screen_albedo, water_color.rgb, factor_translucency);
 	
 	float smooth_red = 0.0 + smoothstep(world_pos.z + depth_color_consumption.r, world_pos.z, VERTEX.z);
@@ -139,6 +191,10 @@ void fragment() {
 	
 	gradient *= mix(0.015, normal_strength, exp(-dist*0.0175)); // Blend normal with terrain normal as distance increases.
 	NORMAL = (VIEW_MATRIX * vec4(normalize(vec3(-gradient.x, 1.0, -gradient.y)), 0.0)).xyz;
+
+	// The mirrored camera is flipped horizontally as well.
+	vec2 mirror_uv = vec2(1.0 - SCREEN_UV.x, SCREEN_UV.y) + vec2(-slope.x, slope.y) * reflection_distortion;
+	RADIANCE = vec4(texture(reflection_texture, clamp(mirror_uv, 0.001, 0.999)).rgb, reflection_strength);
 
 }
 

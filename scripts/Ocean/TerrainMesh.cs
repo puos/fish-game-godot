@@ -6,16 +6,18 @@ public static class TerrainMesh
 {
     private const float Size = 160f;
     private const int Segments = 160;
-    private const float SeabedHeight = -6f;
+    private const float SeabedHeight = -5f;
 
-    private readonly record struct Mound(float X, float Z, float Height, float Radius);
+    private const float ShelfHeight = -0.8f;
+    private const float ShelfSlope = 24f;
 
-    private static readonly Mound[] Mounds =
+    private readonly record struct Shelf(float X, float Z, float Radius);
+
+    // 섬 메시의 바닥을 받치는 얕은 단
+    private static readonly Shelf[] Shelves =
     [
-        new(7f, -26f, 9.5f, 9f),
-        new(-9f, -19f, 6.4f, 5f),
-        new(-24f, -42f, 11f, 12f),
-        new(-1.5f, -9f, 4.2f, 5f),
+        new(1f, 9.4f, 12f),
+        new(-18.2f, 3.9f, 5.5f),
     ];
 
     public static ArrayMesh Create()
@@ -51,11 +53,11 @@ public static class TerrainMesh
     private static float HeightAt(float x, float z)
     {
         float height = SeabedHeight;
-        foreach (Mound m in Mounds)
+        foreach (Shelf s in Shelves)
         {
-            float dx = x - m.X;
-            float dz = z - m.Z;
-            height += m.Height * Mathf.Exp(-(dx * dx + dz * dz) / (m.Radius * m.Radius));
+            float distance = new Vector2(x - s.X, z - s.Z).Length();
+            float cover = 1f - Mathf.SmoothStep(s.Radius, s.Radius + ShelfSlope, distance);
+            height = Mathf.Lerp(height, ShelfHeight, cover);
         }
 
         float rough = Mathf.Sin(x * 0.9f + z * 0.4f) * Mathf.Cos(z * 1.1f - x * 0.3f)

@@ -5,25 +5,28 @@
 [ext_resource type="Script" path="res://scripts/Ocean/WaveCascade.cs" id="cascade"]
 [ext_resource type="Shader" path="res://third_party/godot_ocean_waves/water.gdshader" id="water"]
 [ext_resource type="Shader" path="res://shaders/terrain.gdshader" id="terrain"]
+[ext_resource type="PackedScene" path="res://scenes/island.tscn" id="island"]
+[ext_resource type="Script" path="res://scripts/Ocean/PlanarReflection.cs" id="reflection"]
+[ext_resource type="PackedScene" path="res://scenes/backdrop.tscn" id="backdrop"]
 
 [sub_resource type="Resource" id="cascade_large"]
 script = ExtResource("cascade")
 TileLength = Vector2(88.0, 88.0)
-DisplacementScale = 0.3
-NormalScale = 0.45
+DisplacementScale = 0.12
+NormalScale = 0.3
 WindSpeed = 6.0
 WindDirection = 20.0
 FetchLength = 60.0
 Swell = 0.8
 Spread = 0.2
 Whitecap = 0.12
-FoamAmount = 4.0
+FoamAmount = 1.0
 
 [sub_resource type="Resource" id="cascade_medium"]
 script = ExtResource("cascade")
 TileLength = Vector2(57.0, 57.0)
-DisplacementScale = 0.25
-NormalScale = 0.45
+DisplacementScale = 0.1
+NormalScale = 0.3
 WindSpeed = 4.0
 WindDirection = 15.0
 FetchLength = 60.0
@@ -56,14 +59,16 @@ noise = SubResource("foam_noise")
 
 [sub_resource type="ShaderMaterial" id="water_material"]
 shader = ExtResource("water")
-shader_parameter/water_color = Color(0.05, 0.2, 0.27, 1)
+shader_parameter/water_color = Color(0.03, 0.37, 0.35, 1)
 shader_parameter/foam_color = Color(0.85, 0.88, 0.9, 1)
-shader_parameter/roughness = 0.5
-shader_parameter/depth_color_consumption = Vector3(3, 8, 13)
+shader_parameter/roughness = 0.25
+shader_parameter/depth_color_consumption = Vector3(8, 26, 30)
 shader_parameter/foam_noise_tex = SubResource("foam_texture")
 
 [sub_resource type="ShaderMaterial" id="terrain_material"]
 shader = ExtResource("terrain")
+shader_parameter/sand_color = Color(0.84, 0.73, 0.53, 1)
+shader_parameter/caustics_strength = 0.5
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_material"]
 sky_top_color = Color(0.2, 0.42, 0.72, 1)
@@ -86,14 +91,6 @@ fog_density = 1.0
 fog_sky_affect = 0.0
 fog_depth_begin = 60.0
 fog_depth_end = 900.0
-
-[sub_resource type="StandardMaterial3D" id="wood"]
-albedo_color = Color(0.5, 0.34, 0.2, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="plank"]
-material = SubResource("wood")
-size = Vector3(0.47, 0.3, 3)
 
 [sub_resource type="StandardMaterial3D" id="rod_material"]
 albedo_color = Color(0.12, 0.13, 0.16, 1)
@@ -135,7 +132,7 @@ script = ExtResource("scene")
 environment = SubResource("environment")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-35, 155, 0)
+rotation_degrees = Vector3(-24, 170, 0)
 light_color = Color(1, 0.95, 0.86, 1)
 light_energy = 1.3
 shadow_enabled = true
@@ -152,46 +149,27 @@ Cascades = [SubResource("cascade_large"), SubResource("cascade_medium"), SubReso
 [node name="Seabed" type="MeshInstance3D" parent="."]
 material_override = SubResource("terrain_material")
 
-[node name="Raft" type="Node3D" parent="."]
+[node name="Island" parent="." instance=ExtResource("island")]
 
-[node name="Plank1" type="MeshInstance3D" parent="Raft"]
-position = Vector3(-1.25, 0, 0)
-mesh = SubResource("plank")
+[node name="Backdrop" parent="." instance=ExtResource("backdrop")]
 
-[node name="Plank2" type="MeshInstance3D" parent="Raft"]
-position = Vector3(-0.75, 0, 0)
-mesh = SubResource("plank")
+[node name="Stand" type="Node3D" parent="."]
+position = Vector3(0, 1.15, 1.9)
 
-[node name="Plank3" type="MeshInstance3D" parent="Raft"]
-position = Vector3(-0.25, 0, 0)
-mesh = SubResource("plank")
-
-[node name="Plank4" type="MeshInstance3D" parent="Raft"]
-position = Vector3(0.25, 0, 0)
-mesh = SubResource("plank")
-
-[node name="Plank5" type="MeshInstance3D" parent="Raft"]
-position = Vector3(0.75, 0, 0)
-mesh = SubResource("plank")
-
-[node name="Plank6" type="MeshInstance3D" parent="Raft"]
-position = Vector3(1.25, 0, 0)
-mesh = SubResource("plank")
-
-[node name="Camera" type="Camera3D" parent="Raft"]
+[node name="Camera" type="Camera3D" parent="Stand"]
 position = Vector3(0, 1.8, 1)
 rotation_degrees = Vector3(-10, 0, 0)
 current = true
 fov = 60.0
 far = 2000.0
 
-[node name="Grip" type="Node3D" parent="Raft"]
+[node name="Grip" type="Node3D" parent="Stand"]
 position = Vector3(0.42, 1.15, 0.05)
 
-[node name="Handle" type="MeshInstance3D" parent="Raft/Grip"]
+[node name="Handle" type="MeshInstance3D" parent="Stand/Grip"]
 mesh = SubResource("handle")
 
-[node name="Reel" type="MeshInstance3D" parent="Raft/Grip"]
+[node name="Reel" type="MeshInstance3D" parent="Stand/Grip"]
 position = Vector3(0, 0.12, 0.09)
 rotation_degrees = Vector3(0, 0, 90)
 mesh = SubResource("reel")
@@ -206,6 +184,11 @@ mesh = SubResource("bobber")
 [node name="Line" type="MeshInstance3D" parent="."]
 material_override = SubResource("line_material")
 cast_shadow = 0
+
+[node name="Reflection" type="SubViewport" parent="." node_paths=PackedStringArray("Ocean")]
+process_priority = 10
+script = ExtResource("reflection")
+Ocean = NodePath("../Ocean")
 
 [node name="Hud" type="CanvasLayer" parent="."]
 

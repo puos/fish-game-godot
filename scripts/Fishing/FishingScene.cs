@@ -7,27 +7,29 @@ namespace FishingGame.Fishing;
 
 public partial class FishingScene : Node3D
 {
-    private const float Freeboard = 0.2f;
     private const float CastArc = 3f;
+    private const float WakeSpacing = 0.3f;
+    private const float BiteRippleSeconds = 0.25f;
 
     private readonly FishingSession _session = new(new Random(), new FishingTuning());
     private readonly ImmediateMesh _lineMesh = new();
     private readonly LineSimulation _line = new();
+    private readonly RippleField _ripples = new();
 
     private OceanSurface _ocean = null!;
-    private Node3D _raft = null!;
     private FishingRod _rod = null!;
     private Node3D _bobber = null!;
     private Label _message = null!;
     private Label _count = null!;
     private ProgressBar _gauge = null!;
     private Vector3 _castFrom;
+    private System.Numerics.Vector2 _lastRipple;
+    private float _rippleTime;
 
     public override void _Ready()
     {
         _ocean = GetNode<OceanSurface>("Ocean");
-        _raft = GetNode<Node3D>("Raft");
-        _rod = new FishingRod(GetNode<Node3D>("Raft/Grip"), GetNode<MeshInstance3D>("Blank"));
+        _rod = new FishingRod(GetNode<Node3D>("Stand/Grip"), GetNode<MeshInstance3D>("Blank"));
         _bobber = GetNode<Node3D>("Bobber");
         _message = GetNode<Label>("Hud/Message");
         _count = GetNode<Label>("Hud/Count");
@@ -41,12 +43,8 @@ public partial class FishingScene : Node3D
     {
         _session.Update((float)delta, Input.IsActionPressed("fish"));
 
-        RaftPose pose = RaftMotion.PoseAt(_ocean.Sea);
-        float follow = 1f - Mathf.Exp(-6f * (float)delta);
-        _raft.Position = _raft.Position.Lerp(new Vector3(0f, pose.Height + Freeboard, 0f), follow);
-        _raft.Rotation = _raft.Rotation.Lerp(new Vector3(pose.Pitch, 0f, pose.Roll), follow);
-
         MoveBobber();
+        UpdateRipples((float)delta);
         _rod.Update((float)delta, _session, _bobber.GlobalPosition);
         UpdateLine((float)delta);
         UpdateHud();
@@ -56,6 +54,7 @@ public partial class FishingScene : Node3D
 
     private void OnStateChanged(FishingState state)
     {
+        if (state == FishingState.Waiting) AddRipple(1f);
         if (state != FishingState.Casting) return;
         _castFrom = _rod.Tip;
         _line.Reset(ToNumerics(_castFrom), ToNumerics(_castFrom + Vector3.Down * 0.3f));
@@ -70,13 +69,34 @@ public partial class FishingScene : Node3D
             return;
         }
 
-        var flat = new System.Numerics.Vector2(0f, -_session.Distance);
+        System.Numerics.Vector2 flat = BobberSpot;
         var target = new Vector3(flat.X, _ocean.Sea.HeightAt(flat), flat.Y);
 
         float t = _session.FlightProgress;
         if (t < 1f) target = _castFrom.Lerp(target, t) + Vector3.Up * CastArc * 4f * t * (1f - t);
         if (_session.State == FishingState.Bite) target.Y -= 0.12f + 0.08f * Mathf.Sin(Time.GetTicksMsec() * 0.03f);
         _bobber.GlobalPosition = target;
+    }
+
+    private System.Numerics.Vector2 BobberSpot => new(0f, -_session.Distance);
+
+    private void AddRipple(float strength)
+    {
+        _lastRipple = BobberSpot;
+        _rippleTime = 0f;
+        _ripples.Add(_lastRipple, strength);
+    }
+
+    private void UpdateRipples(float delta)
+    {
+        _rippleTime += delta;
+        bool nibbling = _session.State == FishingState.Bite && _rippleTime >= BiteRippleSeconds;
+        bool dragging = _session.State == FishingState.Reeling
+            && System.Numerics.Vector2.Distance(_lastRipple, BobberSpot) >= WakeSpacing;
+        if (nibbling || dragging) AddRipple(0.45f);
+
+        _ripples.Update(delta);
+        _ocean.SetRipples(_ripples);
     }
 
     private void UpdateLine(float delta)

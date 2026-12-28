@@ -1,0 +1,200 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Axe.fbx" id="SM_Axe"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Barrel.fbx" id="SM_Barrel"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Basket.fbx" id="SM_Basket"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Buoy.fbx" id="SM_Buoy"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Butterfly.fbx" id="SM_Butterfly"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Chest.fbx" id="SM_Chest"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_FarmField.fbx" id="SM_FarmField"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_FishBucket.fbx" id="SM_FishBucket"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_House.fbx" id="SM_House"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Island.fbx" id="SM_Island"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Lantern.fbx" id="SM_Lantern"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_LargeIsland.fbx" id="SM_LargeIsland"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_LeafBelt.fbx" id="SM_LeafBelt"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Log.fbx" id="SM_Log"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Market.fbx" id="SM_Market"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Net.fbx" id="SM_Net"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_PalmTree.fbx" id="SM_PalmTree"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Pickaxe.fbx" id="SM_Pickaxe"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Pumpkin.fbx" id="SM_Pumpkin"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Raft.fbx" id="SM_Raft"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_ShawkStickman.fbx" id="SM_ShawkStickman"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Sprout.fbx" id="SM_Sprout"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Storage.fbx" id="SM_Storage"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Stump.fbx" id="SM_Stump"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Sword.fbx" id="SM_Sword"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Table.fbx" id="SM_Table"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Tent.fbx" id="SM_Tent"]
+[ext_resource type="PackedScene" path="res://assets/island_pack_lite/SM_Tower.fbx" id="SM_Tower"]
+
+[node name="Island" type="Node3D"]
+
+[node name="Pack" type="Node3D" parent="."]
+transform = Transform3D(0.0664111, 0, 0.374152, 0, 0.38, 0, -0.374152, 0, 0.0664111, 0.702891, 0, 10.3605)
+
+[node name="Axe" parent="Pack" instance=ExtResource("SM_Axe")]
+transform = Transform3D(-0.0533971, -0.615645, -0.786212, 0.982061, 0.110214, -0.153002, 0.180847, -0.780278, 0.598716, 24.7592, -20.8704, 6.52481)
+
+[node name="Barrel" parent="Pack" instance=ExtResource("SM_Barrel")]
+transform = Transform3D(0.999627, -0.00450847, -0.0269313, 0.00542025, 0.999411, 0.0338794, 0.0267627, -0.0340127, 0.999063, 18.9591, 3.59149, -9.52625)
+
+[node name="Basket" parent="Pack" instance=ExtResource("SM_Basket")]
+transform = Transform3D(0.79445, -0.358299, 0.490379, 0.358294, -0.37545, -0.854788, 0.490383, 0.854786, -0.169899, 20.08, 4.76, 8.03)
+
+[node name="Buoy" parent="Pack" instance=ExtResource("SM_Buoy")]
+transform = Transform3D(1, -0, -0, -0, 1, -4.37114e-08, -0, 4.37114e-08, 1, 33.9, 0.16, -24.6)
+
+[node name="Butterfly" parent="Pack" instance=ExtResource("SM_Butterfly")]
+transform = Transform3D(0.808335, 0.273717, -0.521223, -0.290368, 0.95553, 0.0514749, 0.512134, 0.109738, 0.851866, 24.85, 5.21, 8.31)
+
+[node name="Chest" parent="Pack" instance=ExtResource("SM_Chest")]
+transform = Transform3D(1, 0, 0, 0, 0.973723, -0.227737, 0, 0.227737, 0.973723, -27.1353, 2.48, -49.69)
+
+[node name="FarmField" parent="Pack" instance=ExtResource("SM_FarmField")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 6.91413, 3.79, 5.92793)
+
+[node name="FarmField_2" parent="Pack" instance=ExtResource("SM_FarmField")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 6.91413, 3.79, 5.92793)
+
+[node name="FishBucket" parent="Pack" instance=ExtResource("SM_FishBucket")]
+transform = Transform3D(0.996982, 0.0738965, -0.0237822, -0.0727404, 0.996277, 0.0462751, 0.0271132, -0.0444055, 0.998646, 17.0202, 3.78, -5.81916)
+
+[node name="House" parent="Pack" instance=ExtResource("SM_House")]
+transform = Transform3D(0.886542, -0, 0.462648, -0, 1, 0, -0.462648, 0, 0.886542, 4.13922, 3.99, -8.56531)
+
+[node name="Island" parent="Pack" instance=ExtResource("SM_Island")]
+transform = Transform3D(1, -0, -0, -0, 1, -4.37114e-08, -0, 4.37114e-08, 1, 8.05, -0.7, -51.81)
+
+[node name="Lantern" parent="Pack" instance=ExtResource("SM_Lantern")]
+transform = Transform3D(0.841493, 2.88818e-08, 0.540267, -6.57739e-09, 1, -4.32138e-08, -0.540267, 3.28106e-08, 0.841493, 8.12915, 5.556, -5.29995)
+
+[node name="LargeIsland" parent="Pack" instance=ExtResource("SM_LargeIsland")]
+transform = Transform3D(0.609211, 6.1757e-15, -1.15778, -5.0608e-08, 1.30828, -2.66295e-08, 1.15778, 5.71865e-08, 0.609211, 2.57619, -1.98, 0.437524)
+
+[node name="LeafBelt_1" parent="Pack" instance=ExtResource("SM_LeafBelt")]
+transform = Transform3D(0.0955187, 2.45985e-08, 0.995428, 3.36183e-08, 1, -2.79374e-08, -0.995428, 3.61331e-08, 0.0955187, -12.4073, 2.55831, -50.7594)
+
+[node name="Log" parent="Pack" instance=ExtResource("SM_Log")]
+transform = Transform3D(0.704581, 8.93285e-09, -0.709624, -3.66579e-08, 1, -2.38093e-08, 0.709624, 4.27889e-08, 0.704581, -2.74044, 4.6, 2.78033)
+
+[node name="Market" parent="Pack" instance=ExtResource("SM_Market")]
+transform = Transform3D(0.999627, -0.00450847, -0.0269313, 0.00542025, 0.999411, 0.0338794, 0.0267627, -0.0340127, 0.999063, 12.583, 3.76, -7.55183)
+
+[node name="Net" parent="Pack" instance=ExtResource("SM_Net")]
+transform = Transform3D(0.874028, 0.352308, -0.334596, 0.261412, 0.239504, 0.935041, 0.409559, -0.904719, 0.117235, 24.78, 4.02, 9.97)
+
+[node name="PalmTree" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(1.0943, -0, -0, -0, 1.0943, -4.78334e-08, -0, 4.78334e-08, 1.0943, 9.22129, 3.24, -52.7746)
+
+[node name="PalmTree_1" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(-0.298754, -3.68282e-08, -0.84253, 3.38523e-14, 0.89393, -3.90749e-08, 0.84253, -1.3059e-08, -0.298754, 14.44, 1.23, -49.28)
+
+[node name="PalmTree_2" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(0.437747, -3.93009e-08, -0.899098, -3.70138e-14, 1, -4.37115e-08, 0.899098, 1.91346e-08, 0.437747, 4.99, 1.4, -47.12)
+
+[node name="PalmTree_3" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(0.952468, -1.33162e-08, -0.304638, -5.17828e-14, 1, -4.37115e-08, 0.304638, 4.16339e-08, 0.952468, -13.66, 3.08, -17.71)
+
+[node name="PalmTree_4" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(0.688867, -2.495e-07, -1.16721, -0.390884, 1.27707, -0.230693, 1.09982, 0.453883, 0.64909, -19.13, 3.71, 4.08)
+
+[node name="PalmTree_5" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(-0.0928035, -0.137623, -0.920331, 0.190816, 0.902429, -0.154187, 0.91079, -0.203087, -0.0614726, -2.17, 3.08, -9.43)
+
+[node name="PalmTree_6" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(-0.902653, 0.165152, -0.678776, 0.205424, 1.12276, 2.38744e-08, 0.667692, -0.122163, -0.917637, 18.44, 2.48, -19.77)
+
+[node name="PalmTree_7" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(0.675919, -0, -0.690873, -0, 0.966526, 0, 0.690873, 0, 0.675919, 13.46, 3.69, -19.69)
+
+[node name="PalmTree_8" parent="Pack" instance=ExtResource("SM_PalmTree")]
+transform = Transform3D(0.726105, -0.108429, 0.0623653, 0.0915518, 0.710996, 0.170226, -0.085232, -0.160006, 0.714149, -13.43, 3.42, -11.7)
+
+[node name="Pickaxe" parent="Pack" instance=ExtResource("SM_Pickaxe")]
+transform = Transform3D(-0.277031, 0.14051, -0.950532, 0.484251, 0.874849, -0.0118113, 0.829913, -0.463568, -0.310402, 20.7356, 4.18101, 7.62909)
+
+[node name="Pumpkin" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 4.31795, 4.74, 5.64096)
+
+[node name="Pumpkin_2" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 4.31795, 4.74, 5.64096)
+
+[node name="Pumpkin_1" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 5.68498, 4.74, 7.19536)
+
+[node name="Pumpkin_1_2" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 5.68498, 4.74, 7.19536)
+
+[node name="Pumpkin_2_2" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 7.00578, 4.74, 8.69719)
+
+[node name="Pumpkin_2_3" parent="Pack" instance=ExtResource("SM_Pumpkin")]
+transform = Transform3D(-0.777158, 3.86267e-08, 0.883676, -0, 1.1768, -5.14396e-08, -0.883676, -3.39707e-08, -0.777158, 7.00578, 4.74, 8.69719)
+
+[node name="Raft" parent="Pack" instance=ExtResource("SM_Raft")]
+transform = Transform3D(0.362556, 3.6984e-15, 0.931962, 4.07374e-08, 1, -1.58478e-08, -0.931962, 4.37114e-08, 0.362556, -15.63, 0.1, -51.74)
+
+[node name="ShawkStickman_1" parent="Pack" instance=ExtResource("SM_ShawkStickman")]
+transform = Transform3D(0.0955187, -0, 0.995428, -0, 1, 0, -0.995428, 0, 0.0955187, -12.3631, 0.3, -50.7496)
+
+[node name="Sprout" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 5.93631, 4.57, 4.27095)
+
+[node name="Sprout_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 5.93631, 4.57, 4.27095)
+
+[node name="Sprout_1" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 7.4081, 4.57, 2.97657)
+
+[node name="Sprout_1_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 7.4081, 4.57, 2.97657)
+
+[node name="Sprout_2_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 7.30333, 4.57, 5.82535)
+
+[node name="Sprout_2_3" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 7.30333, 4.57, 5.82535)
+
+[node name="Sprout_3" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 8.77513, 4.57, 4.53096)
+
+[node name="Sprout_3_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 8.77513, 4.57, 4.53096)
+
+[node name="Sprout_4" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 8.55809, 4.57, 7.25208)
+
+[node name="Sprout_4_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 8.55809, 4.57, 7.25208)
+
+[node name="Sprout_5" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 10.0299, 4.57, 5.9577)
+
+[node name="Sprout_5_2" parent="Pack" instance=ExtResource("SM_Sprout")]
+transform = Transform3D(-0.6604, 3.28235e-08, 0.750914, -0, 1, -4.37114e-08, -0.750914, -2.8867e-08, -0.6604, 10.0299, 4.57, 5.9577)
+
+[node name="Storage" parent="Pack" instance=ExtResource("SM_Storage")]
+transform = Transform3D(0.691336, 8.9329e-09, 0.722534, 2.47408e-08, 1, -3.60358e-08, -0.722534, 4.27888e-08, 0.691336, -3.94451, 3.98, -0.632238)
+
+[node name="Stump" parent="Pack" instance=ExtResource("SM_Stump")]
+transform = Transform3D(1, 0, 0, 0, 1, -4.37114e-08, 0, 4.37114e-08, 1, 9.73975, 2.16, -51.8448)
+
+[node name="Stump_1" parent="Pack" instance=ExtResource("SM_Stump")]
+transform = Transform3D(1, 0, 0, 0, 1, -4.37114e-08, 0, 4.37114e-08, 1, 6.35975, 3.92, 22.9052)
+
+[node name="Stump_2" parent="Pack" instance=ExtResource("SM_Stump")]
+transform = Transform3D(0.601631, 4.95546e-15, 0.798774, 3.49155e-08, 1, -2.62981e-08, -0.798774, 4.37114e-08, 0.601631, 18.946, 3.81, -26.5266)
+
+[node name="Sword" parent="Pack" instance=ExtResource("SM_Sword")]
+transform = Transform3D(0.224671, -0.921957, 0.315464, 0.97048, 0.182573, -0.157591, 0.087697, 0.341557, 0.935761, 22.57, 4.02, 9.73)
+
+[node name="Table" parent="Pack" instance=ExtResource("SM_Table")]
+transform = Transform3D(-0.528437, 4.23758e-08, 0.848973, -5.89606e-10, 1, -5.02812e-08, -0.848973, -2.7071e-08, -0.528437, 8.08782, 3.97, -5.3281)
+
+[node name="Tent" parent="Pack" instance=ExtResource("SM_Tent")]
+transform = Transform3D(0.0757741, 1.27154e-08, 0.997125, 4.07374e-08, 1, -1.58478e-08, -0.997125, 4.18211e-08, 0.0757741, -5.52531, 0.229998, -14.1626)
+
+[node name="Tower" parent="Pack" instance=ExtResource("SM_Tower")]
+transform = Transform3D(-0.067876, 3.64795e-08, 0.997694, 2.65025e-08, 1, -3.47608e-08, -0.997694, 2.40819e-08, -0.067876, -5.78794, 3.73, 12.9001)

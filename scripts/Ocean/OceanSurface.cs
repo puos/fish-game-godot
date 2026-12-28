@@ -13,6 +13,7 @@ public partial class OceanSurface : MeshInstance3D
     private DisplacementField _field = null!;
     private Texture2DArrayRD _displacements = null!;
     private Texture2DArrayRD _normals = null!;
+    private readonly Vector4[] _ripples = new Vector4[RippleField.Capacity];
 
     public ISea Sea => _field;
 
@@ -44,6 +45,23 @@ public partial class OceanSurface : MeshInstance3D
         material.SetShaderParameter("map_scales", Cascades
             .Select(c => new Vector4(1f / c.TileLength.X, 1f / c.TileLength.Y, c.DisplacementScale, c.NormalScale))
             .ToArray());
+    }
+
+    public void SetReflection(Texture2D texture, float strength)
+    {
+        var material = (ShaderMaterial)MaterialOverride;
+        material.SetShaderParameter("reflection_texture", texture);
+        material.SetShaderParameter("reflection_strength", strength);
+    }
+
+    public void SetRipples(RippleField field)
+    {
+        for (int i = 0; i < RippleField.Capacity; i++)
+        {
+            System.Numerics.Vector4 r = field.Ripples[i];
+            _ripples[i] = new Vector4(r.X, r.Y, r.Z, r.W);
+        }
+        ((ShaderMaterial)MaterialOverride).SetShaderParameter("ripples", _ripples);
     }
 
     public override void _Process(double delta)

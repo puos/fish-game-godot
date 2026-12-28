@@ -23,3 +23,7 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# Unity Asset Store 에셋: 원본 재배포 금지, 가져오기 설정만 커밋
+/assets/island_pack_lite/*
+!/assets/island_pack_lite/*.import

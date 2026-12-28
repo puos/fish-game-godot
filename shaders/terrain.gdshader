@@ -1,5 +1,7 @@
 shader_type spatial;
 
+const uint WATER_LAYER = 2u;
+
 uniform vec3 sand_color : source_color = vec3(0.76, 0.66, 0.46);
 uniform vec3 grass_color : source_color = vec3(0.28, 0.44, 0.17);
 uniform float caustics_scale : hint_range(0.05, 3.0) = 0.7;
@@ -36,6 +38,9 @@ void vertex() {
 }
 
 void fragment() {
+	// 물을 그리지 않는 반사 카메라에서는 수면 아래를 버린다
+	if ((CAMERA_VISIBLE_LAYERS & WATER_LAYER) == 0u && world_position.y < 0.0) discard;
+
 	float grass = smoothstep(0.7, 1.4, world_position.y);
 	vec3 color = mix(sand_color, grass_color, grass);
 
